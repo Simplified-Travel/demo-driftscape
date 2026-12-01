@@ -63,6 +63,8 @@
 #plan .result > .wrap > .toolbar { margin: 0 0 18px; }
 #plan .days { margin-top: 8px; }
 #plan #notice { align-self: center; }
+/* An empty note must not take a flex gap, or Restart (right-aligned) moves 10px when the hidden "copied" note comes and goes */
+#plan #notice:empty { display: none; }
 /* Share says "Link copied" on the button for a moment: keep its width so the toolbar does not jump */
 #plan .toolbar [data-st-action='share'] { min-width: 6.9em; text-align: center; }
 #plan .toolbar [data-st-action='share'].confirmed { background: #e0eadd; border-color: #496f4c; color: #284e39; }
