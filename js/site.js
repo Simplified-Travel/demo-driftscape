@@ -83,6 +83,28 @@
 
         // After a plan finishes or the visitor starts again, keep the page where they are looking
         widget.on('plan.created', function () { $('plan').scrollIntoView({ behavior: 'smooth' }); });
+
+        // Share copied the link: the Share button itself says so for two seconds, then goes back (a screen reader hears the
+        // hidden #notice). The widget redraws the toolbar after the event, so look the button up afterwards; a redraw
+        // in the meantime puts the plain label back, which is fine.
+        var shareTimer;
+        widget.on('plan.shared', function (shared) {
+            if (shared && shared.method !== 'copy') return;
+            setTimeout(function () {
+                var button = $('plan').querySelector('[data-st-action="share"]');
+                if (!button) return;
+                if (!button.classList.contains('confirmed')) button.setAttribute('data-label', button.textContent);
+                button.textContent = button.getAttribute('data-copied') || button.textContent;
+                button.classList.add('confirmed');
+                clearTimeout(shareTimer);
+                shareTimer = setTimeout(function () {
+                    var again = $('plan').querySelector('[data-st-action="share"].confirmed');
+                    if (!again) return;
+                    again.textContent = again.getAttribute('data-label') || again.textContent;
+                    again.classList.remove('confirmed');
+                }, 2000);
+            }, 0);
+        });
     }
 
     start();
