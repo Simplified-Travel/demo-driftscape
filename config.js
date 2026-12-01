@@ -5,5 +5,4 @@ window.DRIFTSCAPE_CONFIG = {
     supabaseUrl: 'https://bugzuqvuqlwyyqrvrjif.supabase.co',
     supabaseKey: 'sb_publishable_CmN8NirMUpePYR2wXmZO1A_TQtxwhKw',
     realtimeUrl: 'wss://realtime.simplified.travel:6001/app/eaPPxag89nwvCJ6oa4yepwxF?protocol=7&client=st-sdk',
-    maxDays: 3,
 };

@@ -6,5 +6,4 @@ window.DRIFTSCAPE_CONFIG = {
     supabaseUrl: 'https://YOUR-PROJECT.supabase.co',
     supabaseKey: 'YOUR-PUBLIC-KEY',
     realtimeUrl: 'wss://realtime.example.com:6001/app/YOUR-APP-KEY?protocol=7&client=st-sdk',
-    maxDays: 3,
 };
