@@ -33,7 +33,7 @@ If `config.js` is missing, copy `config.example.js` to `config.js`.
 | `css/skin.css`               | Widget tokens, plus styles for the pieces the templates add (date inputs, progress, result bands).      |
 | `js/templates.js`            | Replaces every widget template: survey, progress, actions, plan, day, activity, list, restart.          |
 | `js/site.js`                 | Mounts the widget in kiosk mode, supplies the visitor's session, looks up experiences, runs the menu and search.  |
-| `vendor/plan-widget.js`      | The SDK build, copied from `st-frontend-sdk/packages/widget/dist` (built from st-frontend-sdk PR #32, which adds the transport question; use the next release tag once it is cut).          |
+| `vendor/plan-widget.js`      | The SDK build, copied from `st-frontend-sdk/packages/widget/dist` (built from st-frontend-sdk PR #33, which shows an experience's own image before its place photo; use the next release tag once it is cut).          |
 | `assets/`                    | Images extracted from the mockup.                                                                       |
 
 ## How it works
