@@ -115,3 +115,8 @@
 #plan .restart-top { margin-left: auto; }
 #plan .toolbar { align-items: center; }
 #plan .stop h4 { margin: 0; }
+
+/* Traveler counts: four small boxes in one row (adults, children, infants, pets). */
+#plan .builder .row.counts { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
+#plan .builder .row.counts label { font-size: .9rem; margin-bottom: 6px; }
+@media (max-width: 390px) { #plan .builder .row.counts { grid-template-columns: 1fr 1fr; } }
