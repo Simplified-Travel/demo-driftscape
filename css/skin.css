@@ -64,7 +64,7 @@
 #plan .days { margin-top: 8px; }
 #plan #notice { align-self: center; }
 /* Share says "Link copied" on the button for a moment: keep its width so the toolbar does not jump */
-#plan .toolbar [data-st-action='share'] { min-width: 7.6em; }
+#plan .toolbar [data-st-action='share'] { min-width: 6.9em; text-align: center; }
 #plan .toolbar [data-st-action='share'].confirmed { background: #e0eadd; border-color: #496f4c; color: #284e39; }
 
 /* Stops */
