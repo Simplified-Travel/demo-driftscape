@@ -45,6 +45,11 @@
         return html`<div class="wrap body-grid">${left}${regionCard}</div>`;
     }
 
+    // The questions beyond the dates. The budget levels are the platform's 1 (frugal) to 5 (luxury); their words come
+    // from the widget's 'budget N' texts. The transport modes are spelled the way the platform spells them.
+    var BUDGETS = ['1', '2', '3', '4', '5'];
+    var TRANSPORT = ['Walking', 'Public Transit', 'Car', 'Taxi', 'Uber', 'Train', 'Bicycle'];
+
     function today() {
         var d = new Date();
         var p = function (n) { return String(n).padStart(2, '0'); };
@@ -111,7 +116,7 @@
                     <form id="builder" class="builder" data-st="survey" novalidate>
                         <span class="over">Plan builder</span>
                         <h2>Plan your Fundy visit</h2>
-                        <p class="intro">Choose your dates. We’ll shape a self-drive plan around the Bay of Fundy.</p>
+                        <p class="intro">Tell us when you’re coming, who’s travelling and how you like to get around. We’ll shape a plan around the Bay of Fundy.</p>
                         <div class="row">
                             <div>
                                 <label class="field" for="arrive">Arrive</label>
@@ -123,6 +128,32 @@
                             </div>
                         </div>
                         <p id="dates-error" class="form-error" role="alert">${view.errors.dates ? ctx.t(view.errors.dates) : ''}</p>
+                        <div class="row">
+                            <div>
+                                <label class="field" for="adults">Number of travelers</label>
+                                <input id="adults" name="adults" type="number" min="1" max="20" inputmode="numeric" value="${view.values.adults}" aria-invalid="${view.errors.adults ? 'true' : 'false'}" aria-describedby="people-error">
+                            </div>
+                            <div>
+                                <label class="field" for="budget">Budget</label>
+                                <div class="sel">
+                                    <select id="budget" name="budget" aria-invalid="${view.errors.budget ? 'true' : 'false'}" aria-describedby="people-error">
+                                        ${BUDGETS.map(function (level) {
+                                            return html`<option value="${level}" ${String(view.values.budget) === level ? 'selected' : ''}>${ctx.t('budget ' + level)}</option>`;
+                                        })}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="people-error" class="form-error" role="alert">${view.errors.adults ? ctx.t(view.errors.adults) : view.errors.budget ? ctx.t(view.errors.budget) : ''}</p>
+                        <fieldset>
+                            <legend>Preferred ways to get around</legend>
+                            <div class="choices">
+                                ${TRANSPORT.map(function (mode) {
+                                    var chosen = (view.values.transport || []).indexOf(mode) !== -1;
+                                    return html`<label class="choice"><input type="checkbox" name="transport" value="${mode}" ${chosen ? 'checked' : ''}><span>${mode}</span></label>`;
+                                })}
+                            </div>
+                        </fieldset>
                         <div class="actionrow">
                             <button class="primary" type="submit" ${view.submitting ? 'disabled' : ''}>${ctx.t(view.submitting ? 'creating' : 'create plan')}</button>
                             <span class="byline">Sample planner by Simplified.Travel</span>
