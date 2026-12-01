@@ -128,11 +128,18 @@
                             </div>
                         </div>
                         <p id="dates-error" class="form-error" role="alert">${view.errors.dates ? ctx.t(view.errors.dates) : ''}</p>
-                        <div class="row">
-                            <div>
-                                <label class="field" for="adults">Number of travelers</label>
-                                <input id="adults" name="adults" type="number" min="1" max="20" inputmode="numeric" value="${view.values.adults}" aria-invalid="${view.errors.adults ? 'true' : 'false'}" aria-describedby="people-error">
+                        <fieldset>
+                            <legend>Number of travelers</legend>
+                            <div class="row counts">
+                                ${[['adults', 'Adults', 1], ['children', 'Children', 0], ['infants', 'Infants', 0], ['pets', 'Pets', 0]].map(function (c) {
+                                    return html`<div>
+                                        <label for="${c[0]}">${c[1]}</label>
+                                        <input id="${c[0]}" name="${c[0]}" type="number" min="${c[2]}" max="20" inputmode="numeric" value="${view.values[c[0]]}" aria-invalid="${c[0] === 'adults' && view.errors.adults ? 'true' : 'false'}" aria-describedby="people-error">
+                                    </div>`;
+                                })}
                             </div>
+                        </fieldset>
+                        <div class="row">
                             <div>
                                 <label class="field" for="budget">Budget</label>
                                 <div class="sel">
