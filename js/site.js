@@ -3,7 +3,7 @@
  *
  * The widget runs in kiosk mode against the platform in config.js (planner "bayoffundy"; its destination is locked in the
  * planner, so the visitor only chooses dates). It owns everything under <main id="plan">: the date form, the
- * progress, the finished plan, regenerate, share and print. js/templates.js is its markup. This file only mounts the
+ * progress, the finished plan, regenerate and share. js/templates.js is its markup. This file only mounts the
  * widget and runs the page's own menu and search.
  */
 (function () {
