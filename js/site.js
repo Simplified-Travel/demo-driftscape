@@ -77,7 +77,6 @@
             supabaseUrl: config.supabaseUrl,
             supabaseKey: config.supabaseKey,
             realtimeUrl: config.realtimeUrl,
-            maxDays: config.maxDays,
             locale: 'en',
         });
 
