@@ -41,12 +41,12 @@ If `config.js` is missing, copy `config.example.js` to `config.js`.
 1. On load the visitor sees only the date form (arrive, depart) beside the regional map. The destination is locked in the planner.
 2. **Build my plan** creates an anonymous visitor, creates the plan and starts it. The same spot on the page shows the progress
    bar, its percentage and the generator's latest thoughts, with a Stop button.
-3. The plan streams in below as stops are generated (photos, ratings, links, Driftscape banners). Each stop has Swap stop (the widget's
+3. The plan streams in below as stops are generated (photos, ratings, links, Driftscape banners). Each stop has Replace stop (the widget's
    regenerate, with optional feedback); the bar above has Share and Restart. A stop that is a Driftscape experience (looked up by
    `experience_id`) gets the banner, linked to the experience's `externalUrl` when it has one.
 4. **Restart** signs the visitor out and returns to the form.
 
-Differences from the mockup: no theme or pace questions, Swap stop is now the regenerate button (there is no fixed catalogue to rotate through), and the `#sussex-ale-works` deep link is
+Differences from the mockup: no theme or pace questions, Replace stop is now the regenerate button (there is no fixed catalogue to rotate through), and the `#sussex-ale-works` deep link is
 gone because plans are now generated. Visible text says "plan" throughout, including generated text.
 
 See [SDK-FEEDBACK.md](SDK-FEEDBACK.md) for what building this showed about the SDK.

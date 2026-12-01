@@ -100,8 +100,8 @@
         messages: {
             'start again': 'Restart',
             'try again': 'Try again',
-            regenerate: 'Swap stop',
-            'regenerate title': 'Swap this stop',
+            regenerate: 'Replace stop',
+            'regenerate title': 'Replace this stop',
             'create plan': 'Build my plan',
             creating: 'Starting…',
             'plan not found': 'This plan could not be loaded.',
