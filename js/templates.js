@@ -192,7 +192,7 @@
                             : ''}
                         ${view.note ? html`<p class="byline">${view.note}</p>` : ''}
                         ${view.cancelable
-                            ? html`<div class="actionrow"><button class="secondary" type="button" data-st-cancel>${ctx.t('cancel')}</button></div>`
+                            ? html`<div class="actionrow stoprow"><button class="stoplink" type="button" data-st-cancel>${ctx.t('cancel')}</button></div>`
                             : ''}
                     </div>
                 `);
