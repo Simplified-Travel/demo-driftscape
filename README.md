@@ -17,9 +17,9 @@ python3 -m http.server 5190                  # or any static server
 open http://localhost:5190/
 ```
 
-It must be served over http. `config.js` is committed: it points at the **development platform** (that is what the deployed
+Serving it over http is the usual way; opening `index.html` straight from disk also works against the local platform. `config.js` is committed: it points at the **development platform** (that is what the deployed
 demo uses) and holds only public values. For local work, `config.local.js` (git-ignored, from `config.local.example.js`) overrides
-any of those values, usually just `apiUrl`; the page loads it only on `localhost` or `127.0.0.1`, never on the deployed site.
+any of those values, usually just `apiUrl`; the page loads it only on `localhost`, on `127.0.0.1` or when opened straight from disk (`file://`), never on the deployed site.
 There is no `.env`: this is a static site with no build step, and anything the page uses is visible in the browser, so keep real
 secrets out of both files. Browsers cache these scripts, so hard-reload (or clear site data) after changing either one.
 If `config.js` is missing, copy `config.example.js` to `config.js`.
