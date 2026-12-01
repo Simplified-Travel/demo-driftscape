@@ -15,7 +15,7 @@
 /* ---------- Pieces the widget's templates add (js/templates.js) ---------- */
 
 #plan .builder .row { align-items: start; }
-#plan .date, #plan .regen textarea {
+#plan .date, #plan .builder input[type='number'], #plan .regen textarea {
     width: 100%;
     min-height: 44px;
     padding: 10px 13px;
@@ -26,7 +26,8 @@
     font: inherit;
 }
 #plan .regen textarea { display: block; margin: 0 0 12px; resize: vertical; }
-#plan .date[aria-invalid='true'] { border-color: #a4361c; }
+#plan .builder fieldset { margin: 0 0 19px; }
+#plan .date[aria-invalid='true'], #plan .builder [aria-invalid='true'] { border-color: #a4361c; }
 #plan .form-error { color: #a4361c; font-weight: 600; min-height: 1.5em; margin: 0 0 8px; }
 #plan .form-error:empty { min-height: 0; margin: 0; }
 
