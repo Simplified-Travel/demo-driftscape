@@ -33,6 +33,15 @@
 
 /* Progress and the generator's thoughts */
 #plan .making h2 { margin-bottom: 18px; }
+/* Stop: a quiet text link under the progress, not a button, with room above it */
+#plan .stoprow { margin-top: 30px; }
+#plan .stoplink {
+    appearance: none; background: none; border: 0; border-radius: 4px;
+    padding: 10px 2px; min-height: 44px;
+    font: inherit; font-size: .88rem; font-weight: 600; color: #4d6454;
+    text-decoration: underline; text-underline-offset: 4px;
+}
+#plan .stoplink:hover { color: #284e39; }
 #plan .meter { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
 #plan .meter progress { flex: 1; height: 12px; appearance: none; border: 0; border-radius: 6px; overflow: hidden; background: #dbe5d8; accent-color: #476b4c; }
 #plan .meter progress::-webkit-progress-bar { background: #dbe5d8; }
