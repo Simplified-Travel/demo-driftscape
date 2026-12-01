@@ -285,14 +285,18 @@
                     <div class="stop" data-st="activity" data-st-key="activity-${a.date}-${a.id}" data-st-activity-id="${a.id}">
                         <span class="cap">Stop ${a.id}</span>
                         <div>
-                            <h4>${name}</h4>
-                            ${meta ? html`<span class="byline">${meta}</span>` : ''}
-                            <p>${a.details || ''}</p>
-                            ${typeof loc.rating === 'number'
-                                ? html`<p class="byline">★ ${loc.rating}${loc.userRatingCount ? ' (' + Number(loc.userRatingCount).toLocaleString(ctx.locale) + ' ' + ctx.t('reviews') + ')' : ''}</p>`
-                                : ''}
-                            ${links.length ? html`<p class="links">${links}</p>` : ''}
-                            ${ctx.part('photo', a)}
+                            <div class="stop-body">
+                                <div class="stop-text">
+                                    <h4>${name}</h4>
+                                    ${meta ? html`<span class="byline">${meta}</span>` : ''}
+                                    <p>${a.details || ''}</p>
+                                    ${typeof loc.rating === 'number'
+                                        ? html`<p class="byline">★ ${loc.rating}${loc.userRatingCount ? ' (' + Number(loc.userRatingCount).toLocaleString(ctx.locale) + ' ' + ctx.t('reviews') + ')' : ''}</p>`
+                                        : ''}
+                                    ${links.length ? html`<p class="links">${links}</p>` : ''}
+                                </div>
+                                ${ctx.part('photo', a)}
+                            </div>
                             ${banner}
                             ${regen.form}
                         </div>
