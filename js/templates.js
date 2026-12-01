@@ -198,14 +198,14 @@
                 `);
             },
 
-            // Share and Print, inside the plan's own section (the plan template places it), with the widget's "link copied" note.
+            // Share and Print, inside the plan's own section (the plan template places it), with the widget's "link copied" note (a screen-reader-only note for 'copied': site.js shows it on the Share button instead).
             actions: function (view, ctx) {
                 return html`
                     <div class="toolbar" data-st="actions">
-                        ${view.share ? html`<button type="button" data-st-action="share">${ctx.t('share')}</button>` : ''}
+                        ${view.share ? html`<button type="button" data-st-action="share" data-copied="${ctx.t('link copied')}">${ctx.t('share')}</button>` : ''}
                         ${view.print ? html`<button type="button" data-st-action="print">${ctx.t('print')}</button>` : ''}
                         <button type="button" class="restart-top" data-st="restart">${ctx.t('start again')}</button>
-                        <span id="notice" role="status">${view.note === 'copied' ? ctx.t('link copied') : view.note === 'manual' ? ctx.t('copy link') : ''}</span>
+                        <span id="notice" role="status" class="${view.note === 'copied' ? 'visually' : ''}">${view.note === 'copied' ? ctx.t('link copied') : view.note === 'manual' ? ctx.t('copy link') : ''}</span>
                         ${view.note === 'manual' && view.link
                             ? html`<input class="date" readonly value="${view.link}" aria-label="${ctx.t('link label')}" onfocus="this.select()">`
                             : ''}
