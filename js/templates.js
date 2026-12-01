@@ -3,7 +3,7 @@
  *
  * Every visible piece of the widget is replaced here, so the mockup's markup and CSS (css/mockup.css) apply
  * directly. The widget still does the work: sign-in, creating the plan, streaming it in, regenerate, stop, share
- * and print. We keep the hooks the guide says a replacement template must keep (`data-st="survey"`,
+ * and restart. We keep the hooks the guide says a replacement template must keep (`data-st="survey"`,
  * `name="arrive"`, `data-st-cancel`, `data-st-regenerate`, `data-st-action`, `data-st="restart"`, `data-st-key`).
  *
  * Must run after vendor/plan-widget.js and before the widget is mounted.
@@ -198,12 +198,11 @@
                 `);
             },
 
-            // Share and Print, inside the plan's own section (the plan template places it), with the widget's "link copied" note (a screen-reader-only note for 'copied': site.js shows it on the Share button instead).
+            // Share and Restart (no Print: this site does not offer it), inside the plan's own section (the plan template places it), with the widget's "link copied" note (a screen-reader-only note for 'copied': site.js shows it on the Share button instead).
             actions: function (view, ctx) {
                 return html`
                     <div class="toolbar" data-st="actions">
                         ${view.share ? html`<button type="button" data-st-action="share" data-copied="${ctx.t('link copied')}">${ctx.t('share')}</button>` : ''}
-                        ${view.print ? html`<button type="button" data-st-action="print">${ctx.t('print')}</button>` : ''}
                         <button type="button" class="restart-top" data-st="restart">${ctx.t('start again')}</button>
                         <span id="notice" role="status" class="${view.note === 'copied' ? 'visually' : ''}">${view.note === 'copied' ? ctx.t('link copied') : view.note === 'manual' ? ctx.t('copy link') : ''}</span>
                         ${view.note === 'manual' && view.link
@@ -227,7 +226,7 @@
                 return html`
                     <section class="result" data-st="plan">
                         <div class="wrap">
-                            ${view.actions || (view.status && view.status !== 'processing') ? ctx.render('actions', view.actions || { share: false, print: false }) : ''}
+                            ${view.actions || (view.status && view.status !== 'processing') ? ctx.render('actions', view.actions || { share: false }) : ''}
                             <div class="dayhead">
                                 <div>
                                     <span class="over">Your sample plan</span>

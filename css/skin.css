@@ -57,7 +57,7 @@
 #plan .thoughts li[data-st-age='0'] { color: #243d31; font-size: 1.05rem; font-weight: 600; }
 #plan .thoughts li[data-st-age='2'] { color: #5b6b60; font-size: .85rem; }
 
-/* Result bands: the share/print bar and the "plan a different trip" footer sit on the same green as the plan */
+/* Result bands: the share bar and the "plan a different trip" footer sit on the same green as the plan */
 #plan .result-foot { padding: 4px 0 40px; border-top: 0; }
 #plan .result:not(.result-foot) { border-bottom: 0; }
 #plan .result > .wrap > .toolbar { margin: 0 0 18px; }
@@ -111,7 +111,7 @@
 #plan .side h3 { font-size: 1.7rem; letter-spacing: -.04em; line-height: 1.2; }
 #plan .stop h4 { font-family: "Work Sans", Arial, sans-serif; font-size: 1.08rem; font-weight: 700; letter-spacing: 0; line-height: 1.5; }
 
-/* Restart sits at the right end of the Share / Print row; the footer one is only for runs with no bar */
+/* Restart sits at the right end of the Share row; the footer one is only for runs with no bar */
 #plan .restart-top { margin-left: auto; }
 #plan .toolbar { align-items: center; }
 #plan .stop h4 { margin: 0; }
