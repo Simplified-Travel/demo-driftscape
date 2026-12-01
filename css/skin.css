@@ -57,7 +57,14 @@
 /* Stops */
 #plan .stop .links { display: flex; gap: 16px; flex-wrap: wrap; margin: 6px 0 0; }
 /* Photos and day maps come from ctx.part(); they carry the widget's own st-* classes */
-#plan .st-activity-photo { display: block; width: 120px; height: 120px; object-fit: cover; border-radius: 8px; margin-top: 10px; }
+/* A stop's text on the left, its photo (240px) to the right; stacked on a narrow screen */
+#plan .stop-body { display: flex; align-items: flex-start; gap: 20px; }
+#plan .stop-text { flex: 1 1 auto; min-width: 0; }
+#plan .st-activity-photo { display: block; float: none; flex: none; width: 240px; height: 240px; max-width: none; object-fit: cover; border-radius: 8px; margin: 4px 0 0; }
+@media (max-width: 560px) {
+    #plan .stop-body { flex-direction: column; gap: 10px; }
+    #plan .st-activity-photo { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1; margin: 0; }
+}
 #plan .st-photo-pending { background: #dbe5d8; }
 #plan .st-day-map { margin: 0 0 16px; }
 #plan .st-map-image { display: block; width: 100%; height: auto; border-radius: 8px; }
