@@ -59,6 +59,7 @@
 
 /* Result bands: the share bar and the "plan a different trip" footer sit on the same green as the plan */
 #plan .result-foot { padding: 4px 0 40px; border-top: 0; }
+#plan:has(.toolbar) .result-foot { display: none; }
 #plan .result:not(.result-foot) { border-bottom: 0; }
 #plan .result > .wrap > .toolbar { margin: 0 0 18px; }
 #plan .days { margin-top: 8px; }
