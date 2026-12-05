@@ -81,8 +81,11 @@
     #plan .st-activity-photo { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1; margin: 0; }
 }
 #plan .st-photo-pending { background: #dbe5d8; }
-#plan .st-day-map { margin: 0 0 16px; }
-#plan .st-map-image { display: block; width: 100%; height: auto; border-radius: 8px; }
+/* The day's map: room above it and a fixed, shorter height (the static fallback is cropped to fit, not stretched) */
+#plan .st-day-map, #plan .ds-map { margin: 22px 0 18px; }
+#plan .st-map-image { display: block; width: 100%; height: 260px; object-fit: cover; border-radius: 8px; }
+#plan .ds-map { height: 260px; border-radius: 8px; overflow: hidden; background: #dbe5d8; }
+#plan .ds-map-canvas { width: 100%; height: 100%; font-size: .9rem; color: #526259; }
 #plan .regen { margin-top: 14px; max-width: 520px; }
 #plan .notes { margin: 8px 0 0; padding-left: 20px; color: #46564b; }
 #plan .notes li { margin: 4px 0; }

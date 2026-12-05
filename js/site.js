@@ -58,6 +58,89 @@
         });
     }
 
+    /* ---------- Interactive day maps (Google Maps JavaScript API) ---------- */
+
+    // templates.js leaves <div data-ds-map data-points> for each day. The widget redraws its DOM as a plan streams in, which would
+    // empty a map placed inside it, so each map lives in an element we keep (by day) and put back into whichever placeholder is current.
+    var googleReady;
+    var dayMaps = {};
+
+    function loadGoogle(config) {
+        if (!googleReady) {
+            googleReady = new Promise(function (resolve, reject) {
+                window.__dsMapsReady = resolve;
+                var script = document.createElement('script');
+                script.async = true;
+                script.onerror = reject;
+                script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(config.googleMapsKey) +
+                    '&v=weekly&loading=async&language=en&region=CA&callback=__dsMapsReady';
+                document.head.appendChild(script);
+            });
+        }
+        return googleReady;
+    }
+
+    async function drawMap(element, points, config) {
+        await loadGoogle(config);
+        var maps = await google.maps.importLibrary('maps');
+        var marker = await google.maps.importLibrary('marker');
+        var map = new maps.Map(element, {
+            center: { lat: points[0].lat, lng: points[0].lng },
+            zoom: 12,
+            mapId: config.googleMapId || 'DEMO_MAP_ID', // advanced markers need a map id; Google's demo id works for development
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: false,
+        });
+        var bounds = new google.maps.LatLngBounds();
+        points.forEach(function (point) {
+            bounds.extend({ lat: point.lat, lng: point.lng });
+            new marker.AdvancedMarkerElement({
+                map: map,
+                position: { lat: point.lat, lng: point.lng },
+                title: point.title,
+                content: new marker.PinElement({ glyphText: point.label, glyphColor: 'white', background: '#476b4c', borderColor: '#284e39' }).element,
+            });
+        });
+        map.fitBounds(bounds, 48);
+        google.maps.event.addListenerOnce(map, 'idle', function () { if (map.getZoom() > 16) map.setZoom(16); });
+    }
+
+    function hydrateMaps(config) {
+        document.querySelectorAll('#plan [data-ds-map]').forEach(function (placeholder) {
+            var day = placeholder.getAttribute('data-ds-map');
+            var signature = placeholder.getAttribute('data-points');
+            var saved = dayMaps[day];
+            if (saved && saved.signature === signature) {
+                if (saved.element.parentNode !== placeholder) placeholder.appendChild(saved.element);
+                return;
+            }
+            var points;
+            try { points = JSON.parse(signature); } catch (e) { return; }
+            if (saved && saved.element.parentNode) saved.element.parentNode.removeChild(saved.element);
+            var element = document.createElement('div');
+            element.className = 'ds-map-canvas';
+            placeholder.appendChild(element);
+            dayMaps[day] = { element: element, signature: signature };
+            drawMap(element, points, config).catch(function (error) {
+                console.warn('Day map could not be drawn:', error);
+                element.textContent = 'The map could not be loaded.';
+            });
+        });
+    }
+
+    function watchMaps(config) {
+        if (!config.googleMapsKey) return;
+        var queued = false;
+        new MutationObserver(function () {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(function () { queued = false; hydrateMaps(config); });
+        }).observe($('plan'), { childList: true, subtree: true });
+        // A shared plan can be drawn before the observer starts, so look once now too
+        hydrateMaps(config);
+    }
+
     /* ---------- Start up ---------- */
 
     async function start() {
@@ -79,6 +162,8 @@
             realtimeUrl: config.realtimeUrl,
             locale: 'en',
         });
+
+        watchMaps(config);
 
         // After a plan finishes or the visitor starts again, keep the page where they are looking
         widget.on('plan.created', function () { $('plan').scrollIntoView({ behavior: 'smooth' }); });
