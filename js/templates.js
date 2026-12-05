@@ -24,6 +24,25 @@
         return exp && exp.synchronization_source === 'driftscape' ? exp : null;
     }
 
+    /* ---------- The day's map ---------- */
+
+    // With a Google Maps key in config.js the day gets an interactive map (js/site.js fills the placeholder, as the app does);
+    // without one it falls back to the widget's static map image. The widget draws no map while a plan is still streaming in.
+    function dayMap(day, ctx) {
+        if (!ctx.media.mapUrl || (ctx.planner && ctx.planner.features.showMaps === false)) return '';
+        var config = window.DRIFTSCAPE_CONFIG || {};
+        if (!config.googleMapsKey) return ctx.part('map', day);
+        var points = day.activities.reduce(function (list, a) {
+            var at = a.location && a.location.location;
+            if (at && typeof at.latitude === 'number' && typeof at.longitude === 'number') {
+                list.push({ lat: at.latitude, lng: at.longitude, label: String(a.id), title: a.activity || a.title || '' });
+            }
+            return list;
+        }, []);
+        if (!points.length) return '';
+        return html`<div class="ds-map" role="region" aria-label="${ctx.t('map of day')} ${day.number}" data-ds-map="${day.date}" data-points="${JSON.stringify(points)}"></div>`;
+    }
+
     /* ---------- Shared pieces ---------- */
 
     // The "Explore the region" card beside the form (and beside the progress while a plan is made)
@@ -257,7 +276,7 @@
                     <article class="day" data-st="day" data-st-key="day-${day.date}" data-st-date="${day.date}">
                         <span class="over">${ctx.t('day')} ${day.number}</span>
                         <h3>${ctx.formatDate(day.date)}</h3>
-                        ${ctx.part('map', day)}
+                        ${dayMap(day, ctx)}
                         ${day.activities.map(function (activity) {
                             return ctx.render('activity', Object.assign({}, activity, { dayNumber: day.number }));
                         })}

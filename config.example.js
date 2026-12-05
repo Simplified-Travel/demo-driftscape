@@ -5,5 +5,9 @@ window.DRIFTSCAPE_CONFIG = {
     planner: 'bayoffundy',
     supabaseUrl: 'https://YOUR-PROJECT.supabase.co',
     supabaseKey: 'YOUR-PUBLIC-KEY',
+    // Optional. A Google Maps JavaScript API browser key (restricted to this site's addresses in Google Cloud) turns each day's map
+    // interactive; googleMapId is a Map ID for advanced markers (Google's 'DEMO_MAP_ID' works while developing). Without a key, a static map is shown.
+    googleMapsKey: '',
+    googleMapId: '',
     realtimeUrl: 'wss://realtime.example.com:6001/app/YOUR-APP-KEY?protocol=7&client=st-sdk',
 };
