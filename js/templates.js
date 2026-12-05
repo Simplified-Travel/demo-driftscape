@@ -340,13 +340,14 @@
                 `;
             },
 
-            // After a failed run: try again. After a finished plan the toolbar above the plan has Restart.
+            // After a failed run: try again. After a finished plan the toolbar above the plan has Restart. Also drawn after a run
+            // that was stopped before anything came in: there is no plan, so no toolbar, and the visitor would have no way to start
+            // again. css/skin.css hides this one whenever the toolbar is there.
             restart: function (view, ctx) {
-                if (!view.failed) return '';
                 return html`
                     <div class="result result-foot">
                         <div class="wrap">
-                            <button class="secondary" type="button" data-st="restart">${ctx.t('try again')}</button>
+                            <button class="secondary" type="button" data-st="restart">${ctx.t(view.failed ? 'try again' : 'start again')}</button>
                         </div>
                     </div>
                 `;
