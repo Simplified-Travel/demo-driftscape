@@ -2,7 +2,7 @@
 
 Working demo of the Fundy Footsteps & Flavours itinerary page for Driftscape, built from
 `../DMO_Bay_of_Fundy_Itineraries_UI_UX_Demo_v1.2_2026-11-23.html` on the Simplified Travel
-[st-frontend-sdk](../../st-frontend-sdk) (`plan-widget.js`, v0.2.0 build).
+[st-frontend-sdk](../../st-frontend-sdk) (`plan-widget.js`, v0.4.0 build).
 
 Plain HTML, CSS and JavaScript. No build step.
 
@@ -33,7 +33,7 @@ If `config.js` is missing, copy `config.example.js` to `config.js`.
 | `css/skin.css`               | Widget tokens, plus styles for the pieces the templates add (date inputs, progress, result bands).      |
 | `js/templates.js`            | Replaces every widget template: survey, progress, actions, plan, day, activity, list, restart.          |
 | `js/site.js`                 | Mounts the widget in kiosk mode, supplies the visitor's session, looks up experiences, runs the menu and search.  |
-| `vendor/plan-widget.js`      | The SDK build, copied from `st-frontend-sdk/packages/widget/dist` (built from st-frontend-sdk PR #33, which shows an experience's own image before its place photo; use the next release tag once it is cut).          |
+| `vendor/plan-widget.js`      | The SDK build, copied from `st-frontend-sdk/packages/widget/dist` (the SDK's v0.4.0 release).          |
 | `assets/`                    | Images extracted from the mockup.                                                                       |
 
 ## How it works
