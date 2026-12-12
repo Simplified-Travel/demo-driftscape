@@ -31,6 +31,17 @@
 #plan .form-error { color: #a4361c; font-weight: 600; min-height: 1.5em; margin: 0 0 8px; }
 #plan .form-error:empty { min-height: 0; margin: 0; }
 
+/* A stop being made again: the same progress, drawn where the stop was, without the page-wide frame and side card */
+#plan .pending { margin: 12px 0; padding: 20px 22px; border: 1px dashed #365544; border-radius: 10px; background: #fff; }
+#plan .pending:focus { outline: none; }
+#plan .pending:focus-visible { outline: 3px solid #cb7735; outline-offset: 2px; }
+#plan .pending .body-grid { display: block; width: auto; padding: 0; margin: 0; }
+#plan .pending .body-grid > :not(.making) { display: none; }
+#plan .pending .making h2 { font-size: 1.3rem; margin-bottom: 12px; }
+#plan .pending .making .over, #plan .pending .making .byline { display: none; }
+#plan .pending .stoprow { margin-top: 8px; }
+#plan .pending .thoughts { margin-bottom: 0; }
+
 /* Progress and the generator's thoughts */
 #plan .making h2 { margin-bottom: 18px; }
 /* Stop: a quiet text link under the progress, not a button, with room above it */

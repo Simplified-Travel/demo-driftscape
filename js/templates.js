@@ -272,14 +272,20 @@
             },
 
             day: function (day, ctx) {
+                var stops = day.activities.map(function (activity) {
+                    return ctx.render('activity', Object.assign({}, activity, { dayNumber: day.number }));
+                });
+                // A stop being made again: its progress and thoughts stand where it was (the widget draws them; the focus goes to this block)
+                var pending = ctx.regeneration.pending;
+                if (pending && pending.date === day.date) {
+                    stops.splice(pending.index, 0, html`<div class="pending" data-st="pending" data-st-key="pending-${day.date}" tabindex="-1">${raw(pending.progress)}</div>`);
+                }
                 return html`
                     <article class="day" data-st="day" data-st-key="day-${day.date}" data-st-date="${day.date}">
                         <span class="over">${ctx.t('day')} ${day.number}</span>
                         <h3>${ctx.formatDate(day.date)}</h3>
                         ${dayMap(day, ctx)}
-                        ${day.activities.map(function (activity) {
-                            return ctx.render('activity', Object.assign({}, activity, { dayNumber: day.number }));
-                        })}
+                        ${stops}
                     </article>
                 `;
             },
