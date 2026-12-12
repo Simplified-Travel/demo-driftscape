@@ -8,7 +8,7 @@
     --st-text: #243d31;
     --st-primary: #476b4c;
     --st-font-family: inherit;
-    --st-font-size: 17px;
+    --st-font-size: inherit;
     --st-line-height: 1.5;
 }
 
