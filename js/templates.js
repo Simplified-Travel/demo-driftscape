@@ -229,7 +229,7 @@
                 return html`
                     <div class="toolbar" data-st="actions">
                         ${view.share ? html`<button type="button" data-st-action="share" data-copied="${ctx.t('link copied')}">${ctx.t('share')}</button>` : ''}
-                        <button type="button" class="restart-top" data-st="restart">${ctx.t('start again')}</button>
+                        <button type="button" class="restart-top" data-st="restart"${ctx.regeneration.pending ? ' disabled' : ''}>${ctx.t('start again')}</button>
                         <span id="notice" role="status" class="${view.note === 'copied' ? 'visually' : ''}">${view.note === 'copied' ? ctx.t('link copied') : view.note === 'manual' ? ctx.t('copy link') : ''}</span>
                         ${view.note === 'manual' && view.link
                             ? html`<input class="date" readonly value="${view.link}" aria-label="${ctx.t('link label')}" onfocus="this.select()">`
@@ -278,7 +278,7 @@
                 // A stop being made again: its progress and thoughts stand where it was (the widget draws them; the focus goes to this block)
                 var pending = ctx.regeneration.pending;
                 if (pending && pending.date === day.date) {
-                    stops.splice(pending.index, 0, html`<div class="pending" data-st="pending" data-st-key="pending-${day.date}" tabindex="-1">${raw(pending.progress)}</div>`);
+                    stops.splice(pending.index, 0, html`<div class="stop pending" data-st="pending" data-st-key="pending-${day.date}" tabindex="-1"><span class="cap">Stop ${pending.id}</span><div>${raw(pending.progress)}</div></div>`);
                 }
                 return html`
                     <article class="day" data-st="day" data-st-key="day-${day.date}" data-st-date="${day.date}">

@@ -32,7 +32,7 @@
 #plan .form-error:empty { min-height: 0; margin: 0; }
 
 /* A stop being made again: the same progress, drawn where the stop was, without the page-wide frame and side card */
-#plan .pending { margin: 12px 0; padding: 20px 22px; border: 1px dashed #365544; border-radius: 10px; background: #fff; }
+#plan .pending > div { padding: 18px 22px; border: 1px dashed #365544; border-radius: 10px; background: #fff; }
 #plan .pending:focus { outline: none; }
 #plan .pending:focus-visible { outline: 3px solid #cb7735; outline-offset: 2px; }
 #plan .pending .body-grid { display: block; width: auto; padding: 0; margin: 0; }
